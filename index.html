@@ -1,356 +1,132 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>BabyGram - Withdrawal, 2x Event & Ecosystem Support</title>
-    <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
-    <style>
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-        body {
-            background: radial-gradient(circle at top, #172554, #090d16 70%);
-            color: #f8fafc;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            margin: 0;
-            padding: 14px;
-            line-height: 1.55;
-        }
-        .container {
-            max-width: 440px;
-            margin: 0 auto;
-        }
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            background: rgba(30, 41, 59, 0.9);
-            border: 1px solid rgba(96, 165, 250, 0.25);
-            padding: 12px 14px;
-            border-radius: 16px;
-            margin-bottom: 14px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-        }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .brand img {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid #38bdf8;
-        }
-        .brand-title {
-            font-weight: 800;
-            font-size: 15px;
-            color: #ffffff;
-        }
-        .brand-sub {
-            font-size: 11px;
-            color: #94a3b8;
-        }
-        .card {
-            background: rgba(15, 23, 42, 0.92);
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            border-radius: 18px;
-            padding: 16px;
-            margin-bottom: 14px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
-        }
-        .card-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 10px;
-        }
-        .card-header img {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            object-fit: cover;
-            border: 1px solid rgba(56, 189, 248, 0.5);
-            flex-shrink: 0;
-        }
-        .card-title {
-            margin: 0;
-            font-size: 15px;
-            font-weight: 800;
-            color: #38bdf8;
-        }
-        .badge-fee {
-            display: inline-block;
-            background: rgba(16, 185, 129, 0.16);
-            color: #34d399;
-            border: 1px solid rgba(52, 211, 153, 0.35);
-            padding: 3px 9px;
-            border-radius: 999px;
-            font-size: 11px;
-            font-weight: 700;
-            margin-top: 3px;
-        }
-        .top-notice {
-            background: rgba(245, 158, 11, 0.14);
-            border: 1px solid rgba(251, 191, 36, 0.45);
-            color: #fde68a;
-            padding: 10px 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-        .info-box {
-            background: rgba(30, 41, 59, 0.65);
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 12px;
-            color: #cbd5e1;
-            margin-bottom: 12px;
-        }
-        .btn {
-            width: 100%;
-            border: none;
-            border-radius: 12px;
-            padding: 12px 14px;
-            font-size: 13px;
-            font-weight: 800;
-            color: #ffffff;
-            cursor: pointer;
-            transition: transform 0.08s ease, opacity 0.2s ease;
-        }
-        .btn:active {
-            transform: scale(0.98);
-        }
-        .btn-withdraw {
-            background: linear-gradient(135deg, #0284c7, #2563eb);
-        }
-        .btn-event {
-            background: linear-gradient(135deg, #059669, #10b981);
-        }
-        .btn-team {
-            background: linear-gradient(135deg, #d97706, #f59e0b);
-        }
-        .btn-donate {
-            background: linear-gradient(135deg, #7c3aed, #db2777);
-        }
-        .status-box {
-            display: none;
-            margin-top: 12px;
-            background: rgba(16, 185, 129, 0.14);
-            border: 1px solid rgba(16, 185, 129, 0.45);
-            border-radius: 12px;
-            padding: 12px;
-            font-size: 12px;
-            color: #ecfdf5;
-        }
-        .status-box.error {
-            background: rgba(239, 68, 68, 0.16);
-            border-color: rgba(248, 113, 113, 0.5);
-            color: #fee2e2;
-        }
-        .sub-footer-note {
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px dashed rgba(148, 163, 184, 0.3);
-            font-size: 11.5px;
-            color: #e2e8f0;
-        }
-        .sub-footer-note a {
-            color: #38bdf8;
-            text-decoration: none;
-            font-weight: 700;
-        }
-        .wallet-chip {
-            font-size: 11.5px;
-            color: #93c5fd;
-            background: rgba(37, 99, 235, 0.15);
-            border: 1px solid rgba(96, 165, 250, 0.3);
-            padding: 8px 12px;
-            border-radius: 10px;
-            margin-bottom: 14px;
-            word-break: break-all;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BabyGram ($BABYGRAM)</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: Arial, sans-serif;
+      background: #0b1120;
+      color: #f8fafc;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .status {
+      background: #172554;
+      color: #bfdbfe;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .warn {
+      background: #451a03;
+      color: #fde68a;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-green { background: #059669; color: #fff; }
+    .connect-box { margin-bottom: 14px; }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="top-bar">
-            <div class="brand">
-                <img src="https://raw.githubusercontent.com/BabyGramCoin/babygram-game/main/IMG_20261107_051306_534.jpg" alt="BabyGram">
-                <div>
-                    <div class="brand-title">BabyGram ($BABYGRAM)</div>
-                    <div class="brand-sub">TON Network Portal</div>
-                </div>
-            </div>
-            <div id="ton-connect-button"></div>
-        </div>
+  <div class="card">
+    <h2 style="margin:0 0 4px 0;">BabyGram ($BABYGRAM)</h2>
+    <div style="color:#94a3b8;font-size:13px;">TON Network Portal</div>
+  </div>
 
-        <div class="wallet-chip" id="walletConnectionStatus">
-            Wallet Status: Please connect your TON wallet using the button above to proceed.
-        </div>
+  <div id="ton-connect" class="connect-box"></div>
 
-        <!-- 1. Standard Token Withdrawal (0.2 TON) -->
-        <div class="card">
-            <div class="top-notice">
-                ⚠️ Please initiate withdrawals exclusively using your registered wallet address.
-            </div>
-            <div class="card-header">
-                <img src="https://raw.githubusercontent.com/BabyGramCoin/babygram-game/main/IMG_20261107_051306_534.jpg" alt="Withdraw BabyGram">
-                <div>
-                    <h2 class="card-title">Standard Token Withdrawal</h2>
-                    <span class="badge-fee">Network & Processing Fee: 0.2 TON</span>
-                </div>
-            </div>
-            <div class="info-box">
-                Confirm the 0.2 TON processing fee in your connected wallet to submit your Season 1 token withdrawal request to the verification queue.
-            </div>
-            <button type="button" class="btn btn-withdraw" onclick="handleTonAction('withdraw', 0.2, 'Standard Withdrawal (0.2 TON)')">
-                Pay 0.2 TON & Submit Withdrawal
-            </button>
+  <div id="wallet-status" class="status">
+    Wallet Status: Please connect your TON wallet using the button above to proceed.
+  </div>
 
-            <div class="status-box" id="status-withdraw">
-                <div id="status-withdraw-main"></div>
-                <div class="sub-footer-note">
-                    Withdrawals are processed sequentially in queue order. Stay updated with official announcements by joining our channel
-                    <a href="https://t.me/BabyGramHQ" target="_blank" rel="noopener noreferrer">https://t.me/BabyGramHQ</a>
-                    so your tokens do not expire. BabyGram Season 2 will launch soon with exciting new features. For any inquiries or assistance, contact support at
-                    <strong>@BabyGramSupport</strong>.
-                </div>
-            </div>
-        </div>
+  <div class="card">
+    <div class="warn">Please initiate withdrawals exclusively using your registered wallet address.</div>
+    <h3 style="margin:6px 0;">Standard Token Withdrawal</h3>
+    <p style="color:#cbd5e1;font-size:13px;line-height:1.5;">
+      Confirm the 0.2 TON processing fee in your connected wallet to submit your Season 1 token withdrawal request.
+    </p>
+    <button id="btn-withdraw" class="btn-blue">Pay 0.2 TON &amp; Submit Withdrawal</button>
+  </div>
 
-        <!-- 2. 2x Token Multiplier Event (0.3 TON) -->
-        <div class="card">
-            <div class="card-header">
-                <img src="https://raw.githubusercontent.com/BabyGramCoin/babygram-game/main/IMG_20261107_051306_534.jpg" alt="2x Event BabyGram">
-                <div>
-                    <h2 class="card-title">2x Token Multiplier Event</h2>
-                    <span class="badge-fee">Event Entry Fee: 0.3 TON</span>
-                </div>
-            </div>
-            <div class="info-box">
-                Participate in the limited-time 2x Token Event by confirming a 0.3 TON transaction. Your double-reward allocation will enter the verification queue immediately.
-            </div>
-            <button type="button" class="btn btn-event" onclick="handleTonAction('event', 0.3, '2x Token Event (0.3 TON)')">
-                Join 2x Token Event (0.3 TON)
-            </button>
-            <div class="status-box" id="status-event"></div>
-        </div>
+  <div class="card">
+    <h3 style="margin:6px 0;">2x Token Multiplier Event</h3>
+    <p style="color:#cbd5e1;font-size:13px;line-height:1.5;">
+      Participate in the limited-time 2x Token Event by confirming a 0.3 TON transaction.
+    </p>
+    <button id="btn-event" class="btn-green">Join 2x Token Event (0.3 TON)</button>
+  </div>
 
-        <!-- 3. Donate Tokens for Project Growth (0.1 TON) -->
-        <div class="card">
-            <div class="card-header">
-                <img src="https://raw.githubusercontent.com/BabyGramCoin/babygram-game/main/IMG_20261107_051306_534.jpg" alt="Project Growth BabyGram">
-                <div>
-                    <h2 class="card-title">Project Development Contribution</h2>
-                    <span class="badge-fee">Contribution Fee: 0.1 TON</span>
-                </div>
-            </div>
-            <div class="info-box">
-                Contribute your mined tokens toward BabyGram ecosystem growth and infrastructure upgrades with a minimal 0.1 TON network contribution.
-            </div>
-            <button type="button" class="btn btn-team" onclick="handleTonAction('team', 0.1, 'Project Development (0.1 TON)')">
-                Contribute to Project Growth (0.1 TON)
-            </button>
-            <div class="status-box" id="status-team"></div>
-        </div>
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) tg.ready();
 
-        <!-- 4. Future Ecosystem Donation (1 TON) -->
-        <div class="card">
-            <div class="card-header">
-                <img src="https://raw.githubusercontent.com/BabyGramCoin/babygram-game/main/IMG_20261107_051306_534.jpg" alt="Donate BabyGram">
-                <div>
-                    <h2 class="card-title">Future Ecosystem Donation</h2>
-                    <span class="badge-fee">Supporter Tier: 1 TON</span>
-                </div>
-            </div>
-            <div class="info-box">
-                Support the long-term roadmap, liquidity expansion, and Season 2 development of BabyGram with a direct 1 TON contribution.
-            </div>
-            <button type="button" class="btn btn-donate" onclick="handleTonAction('donate', 1, 'Future Ecosystem Donation (1 TON)')">
-                Donate 1 TON for Future Development
-            </button>
-            <div class="status-box" id="status-donate"></div>
-        </div>
-    </div>
+    const statusEl = document.getElementById("wallet-status");
+    const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
+      manifestUrl: "https://babygram-game.onrender.com/tonconnect-manifest.json",
+      buttonRootId: "ton-connect"
+    });
 
-    <script>
-        const RECEIVER_WALLET = "UQB8E5UreO3ujV4ArV9AI28kGhznU-9ExPDjn6bQ2v9NJEj1";
-        const MANIFEST_URL = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, "/") + "tonconnect-manifest.json";
+    tonConnectUI.onStatusChange((wallet) => {
+      if (wallet) {
+        const addr = wallet.account.address;
+        statusEl.textContent = "Connected: " + addr.slice(0, 6) + "..." + addr.slice(-6);
+      } else {
+        statusEl.textContent = "Wallet Status: Please connect your TON wallet using the button above to proceed.";
+      }
+    });
 
-        const tonConnectUI = new TONCONNECT_UI.TonConnectUI({
-            manifestUrl: MANIFEST_URL,
-            buttonRootId: "ton-connect-button"
+    async function sendTon(amountTon, label) {
+      if (!tonConnectUI.wallet) {
+        statusEl.textContent = "Please connect your TON wallet first.";
+        await tonConnectUI.openModal();
+        return;
+      }
+      const nanoAmount = Math.round(amountTon * 1e9).toString();
+      try {
+        statusEl.textContent = "Opening wallet for " + label + "...";
+        await tonConnectUI.sendTransaction({
+          validUntil: Math.floor(Date.now() / 1000) + 300,
+          messages: [
+            {
+              address: "UQD5RJr7H63xefQB57nKi7nRI2TMZ27q_3KGYV5Phuw3Q",
+              amount: nanoAmount
+            }
+          ]
         });
+        statusEl.textContent = label + " transaction sent to wallet.";
+      } catch (e) {
+        statusEl.textContent = "Transaction cancelled or failed.";
+      }
+    }
 
-        function updateWalletBanner() {
-            const statusEl = document.getElementById("walletConnectionStatus");
-            if (tonConnectUI.wallet && tonConnectUI.wallet.account) {
-                const addr = tonConnectUI.wallet.account.address;
-                statusEl.innerHTML = "Connected Wallet: <strong>" + addr + "</strong>";
-            } else {
-                statusEl.innerHTML = "Wallet Status: Please connect your TON wallet using the button above to proceed.";
-            }
-        }
-
-        tonConnectUI.onStatusChange(updateWalletBanner);
-
-        function showStatusBox(sectionKey, message, isError) {
-            if (sectionKey === "withdraw") {
-                const box = document.getElementById("status-withdraw");
-                const mainText = document.getElementById("status-withdraw-main");
-                box.classList.toggle("error", Boolean(isError));
-                mainText.textContent = message;
-                box.style.display = "block";
-                return;
-            }
-            const box = document.getElementById("status-" + sectionKey);
-            if (!box) return;
-            box.classList.toggle("error", Boolean(isError));
-            box.textContent = message;
-            box.style.display = "block";
-        }
-
-        async function handleTonAction(sectionKey, amountTon, actionLabel) {
-            if (!tonConnectUI.wallet) {
-                showStatusBox(sectionKey, "Please connect your TON wallet first using the button at the top.", true);
-                try {
-                    await tonConnectUI.openModal();
-                } catch (e) {}
-                return;
-            }
-
-            const nanoAmount = Math.round(amountTon * 1e9).toString();
-            const txPayload = {
-                validUntil: Math.floor(Date.now() / 1000) + 300,
-                messages: [
-                    {
-                        address: RECEIVER_WALLET,
-                        amount: nanoAmount
-                    }
-                ]
-            };
-
-            try {
-                await tonConnectUI.sendTransaction(txPayload);
-                showStatusBox(
-                    sectionKey,
-                    "Completed successfully. Your tokens are now in the verification queue for sequential distribution (" + actionLabel + ").",
-                    false
-                );
-            } catch (err) {
-                showStatusBox(
-                    sectionKey,
-                    "Transaction was canceled or rejected in your wallet. Please try again.",
-                    true
-                );
-            }
-        }
-    </script>
+    document.getElementById("btn-withdraw").addEventListener("click", () => sendTon(0.2, "0.2 TON Withdrawal"));
+    document.getElementById("btn-event").addEventListener("click", () => sendTon(0.3, "2x Token Event"));
+  </script>
 </body>
 </html>
