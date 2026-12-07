@@ -26,7 +26,7 @@ def tonconnect_manifest():
             "tonconnect-manifest.json",
             mimetype="application/json",
         )
-    return {"error": "Manifest not found"}, 404
+    return ("Manifest not found", 404)
 
 
 @app.route("/<path:filename>")
@@ -34,7 +34,7 @@ def static_files(filename):
     file_path = os.path.join(BASE_DIR, filename)
     if os.path.isfile(file_path):
         return send_from_directory(BASE_DIR, filename)
-    return "Not found", 404
+    return ("Not found", 404)
 
 
 def run_web():
@@ -50,7 +50,7 @@ if bot is not None:
     @bot.message_handler(commands=["start", "help"])
     def send_welcome(message):
         markup = types.InlineKeyboardMarkup(row_width=1)
-        mini_app_url = "https://babygram-game.onrender.com"
+        mini_app_url = "https://babygramcoin.github.io/babygram-game/"
         btn_app = types.InlineKeyboardButton(
             text="Open BabyGram",
             web_app=types.WebAppInfo(url=mini_app_url),
@@ -76,7 +76,7 @@ def start_bot():
     if bot is None:
         print("TOKEN environment variable is not set. Running web server only.")
         return
-    print("Bot is running with English messages and web server...")
+    print("Bot is running with Telegram messages and web server...")
     bot.infinity_polling(skip_pending=True)
 
 
