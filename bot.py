@@ -1,80 +1,86 @@
 import os
-from flask import Flask
 from threading import Thread
+from flask import Flask, send_from_directory
 import telebot
 from telebot import types
 
-# ۱. راه‌اندازی وب‌سرور سبک برای جواب دادن به پورت رندر
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 app = Flask(__name__)
 
-@app.route('/')
+
+@app.route("/")
 def home():
-    return "BabyGram Bot is alive and running!"
+    index_path = os.path.join(BASE_DIR, "index.html")
+    if os.path.exists(index_path):
+        return send_from_directory(BASE_DIR, "index.html")
+    return "BabyGram server is running!"
+
+
+@app.route("/tonconnect-manifest.json")
+def tonconnect_manifest():
+    manifest_path = os.path.join(BASE_DIR, "tonconnect-manifest.json")
+    if os.path.exists(manifest_path):
+        return send_from_directory(
+            BASE_DIR,
+            "tonconnect-manifest.json",
+            mimetype="application/json",
+        )
+    return {"error": "Manifest not found"}, 404
+
+
+@app.route("/<path:filename>")
+def static_files(filename):
+    file_path = os.path.join(BASE_DIR, filename)
+    if os.path.isfile(file_path):
+        return send_from_directory(BASE_DIR, filename)
+    return "Not found", 404
+
 
 def run_web():
     port = int(os.environ.get("PORT", 10000))
     app.run(host="0.0.0.0", port=port)
 
-# ۲. راه‌اندازی ربات با توکن محیطی رندر
-TOKEN = os.environ.get("TOKEN")
-bot = telebot.TeleBot(TOKEN)
 
-# دیکشنری متن‌ها برای زبان‌های مختلف
-translations = {
-    'fa': {
-        'welcome': "لطفاً زبان خود را انتخاب کنید 👇\n\nسلام! خوش آمدید به بات بی‌بی‌گرام 🚀",
-        'btn_fa': "🇮🇷 فارسی",
-        'btn_en': "🇬🇧 English",
-        'selected': "✅ زبان شما روی **فارسی** تنظیم شد. مینی‌اپ و بازی همینجا فعال می‌شود! 🎮",
-        'default_reply': "پیام شما دریافت شد! برای شروع /start را ارسال کنید."
-    },
-    'en': {
-        'welcome': "Hello! Welcome to BabyGram Bot 🚀\nPlease choose your language:",
-        'btn_fa': "🇮🇷 فارسی",
-        'btn_en': "🇬🇧 English",
-        'selected': "✅ Your language has been set to **English**. The mini-app and game will be available here soon! 🎮",
-        'default_reply': "Message received! Please send /start to begin."
-    }
-}
+TOKEN = os.environ.get("TOKEN", "").strip()
+bot = telebot.TeleBot(TOKEN) if TOKEN else None
 
-# ذخیره ساده زبان کاربرها در حافظه موقت
-user_languages = {}
 
-@bot.message_handler(commands=['start', 'help'])
-def send_welcome(message):
-    user_id = message.from_user.id
-    lang = user_languages.get(user_id, 'fa')
+if bot is not None:
+    @bot.message_handler(commands=["start", "help"])
+    def send_welcome(message):
+        markup = types.InlineKeyboardMarkup(row_width=1)
+        mini_app_url = "https://babygram-game.onrender.com"
+        btn_app = types.InlineKeyboardButton(
+            text="Open BabyGram",
+            web_app=types.WebAppInfo(url=mini_app_url),
+        )
+        markup.add(btn_app)
 
-    markup = types.InlineKeyboardMarkup(row_width=2)
-    btn_fa = types.InlineKeyboardButton(translations[lang]['btn_fa'], callback_data='lang_fa')
-    btn_en = types.InlineKeyboardButton(translations[lang]['btn_en'], callback_data='lang_en')
-    markup.add(btn_fa, btn_en)
+        bot.send_message(
+            message.chat.id,
+            "Welcome to BabyGram! Tap the button below to launch the mini app.",
+            reply_to_message_id=message.message_id,
+            reply_markup=markup,
+        )
 
-    bot.send_message(message.chat.id, translations[lang]['welcome'], reply_to_message_id=message.message_id, reply_markup=markup)
+    @bot.message_handler(func=lambda message: True)
+    def handle_messages(message):
+        bot.reply_to(
+            message,
+            "Message received. Use /start to open BabyGram.",
+        )
 
-@bot.callback_query_handler(func=lambda call: call.data.startswith('lang_'))
-def handle_language_selection(call):
-    user_id = call.from_user.id
-    if call.data == 'lang_fa':
-        user_languages[user_id] = 'fa'
-        bot.answer_callback_query(call.id, "زبان فارسی انتخاب شد.")
-        bot.edit_message_text(translations['fa']['selected'], call.message.chat.id, call.message.message_id)
-    elif call.data == 'lang_en':
-        user_languages[user_id] = 'en'
-        bot.answer_callback_query(call.id, "Language set to English.")
-        bot.edit_message_text(translations['en']['selected'], call.message.chat.id, call.message.message_id)
 
-@bot.message_handler(func=lambda message: True)
-def echo_all(message):
-    user_id = message.from_user.id
-    lang = user_languages.get(user_id, 'fa')
-    bot.reply_to(message, translations[lang]['default_reply'])
+def start_bot():
+    if bot is None:
+        print("TOKEN environment variable is not set. Running web server only.")
+        return
+    print("Bot is running with English messages and web server...")
+    bot.infinity_polling(skip_pending=True)
+
 
 if __name__ == "__main__":
-    # اجرای وب‌سرور در پس‌زمینه برای جلوگیری از ارور پورت رندر
-    t = Thread(target=run_web)
-    t.start()
-    
-    print("Bot is running with multi-language support and web server...")
-    bot.infinity_polling()
-    
+    web_thread = Thread(target=run_web, daemon=True)
+    web_thread.start()
+    start_bot()
