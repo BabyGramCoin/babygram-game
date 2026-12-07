@@ -64,6 +64,7 @@
       margin-bottom: 14px;
       font-size: 13.5px;
       line-height: 1.5;
+      word-break: break-word;
     }
     .status-box.connected {
       background: rgba(6, 78, 59, 0.58);
@@ -167,6 +168,14 @@
       background: linear-gradient(135deg, #7c3aed, #6d28d9);
       box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35);
     }
+    .direct-link {
+      display: block;
+      margin-top: 8px;
+      text-align: center;
+      font-size: 12px;
+      color: #93c5fd;
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
@@ -186,7 +195,7 @@
     <div id="ton-connect" class="connect-box"></div>
 
     <div id="wallet-status" class="status-box">
-      Wallet Status: Please connect your TON wallet using the button above to continue.
+      Wallet Status: Optional connection or direct transfer available below.
     </div>
 
     <div class="card">
@@ -205,9 +214,10 @@
         </div>
       </div>
       <p class="desc">
-        Confirm the 0.2 TON processing fee in your connected wallet to submit your Season 1 token withdrawal request to the verification queue.
+        Confirm the 0.2 TON processing fee to submit your Season 1 token withdrawal request to the verification queue.
       </p>
       <button id="btn-withdraw" class="btn btn-blue">Pay 0.2 TON &amp; Submit Withdrawal</button>
+      <a class="direct-link" href="ton://transfer/UQB8E5UreO3ujV4ArV9AI28kGhznU-9ExPDjn6bQ2v9NJEj1?amount=200000000&text=BabyGram%200.2%20TON%20Withdrawal">Direct Wallet Transfer (0.2 TON)</a>
     </div>
 
     <div class="card">
@@ -226,6 +236,7 @@
         Participate in the limited-time 2x Token Event by confirming a 0.3 TON transaction. Your double-reward allocation will enter the verification queue immediately.
       </p>
       <button id="btn-event" class="btn btn-green">Join 2x Token Event (0.3 TON)</button>
+      <a class="direct-link" href="ton://transfer/UQB8E5UreO3ujV4ArV9AI28kGhznU-9ExPDjn6bQ2v9NJEj1?amount=300000000&text=BabyGram%202x%20Event%200.3%20TON">Direct Wallet Transfer (0.3 TON)</a>
     </div>
 
     <div class="card">
@@ -244,6 +255,7 @@
         Support the ongoing development, liquidity expansion, and community growth of BabyGram with a 0.1 TON contribution.
       </p>
       <button id="btn-donate" class="btn btn-amber">Donate 0.1 TON to Project</button>
+      <a class="direct-link" href="ton://transfer/UQB8E5UreO3ujV4ArV9AI28kGhznU-9ExPDjn6bQ2v9NJEj1?amount=100000000&text=BabyGram%20Donation%200.1%20TON">Direct Wallet Transfer (0.1 TON)</a>
     </div>
 
     <div class="card">
@@ -262,10 +274,12 @@
         Fast-track your wallet verification and receive priority status for upcoming Season 1 reward distributions.
       </p>
       <button id="btn-priority" class="btn btn-purple">Activate Priority Boost (0.5 TON)</button>
+      <a class="direct-link" href="ton://transfer/UQB8E5UreO3ujV4ArV9AI28kGhznU-9ExPDjn6bQ2v9NJEj1?amount=500000000&text=BabyGram%20Priority%200.5%20TON">Direct Wallet Transfer (0.5 TON)</a>
     </div>
   </div>
 
   <script>
+    const TARGET_WALLET = "UQB8E5UreO3ujV4ArV9AI28kGhznU-9ExPDjn6bQ2v9NJEj1";
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) {
       tg.ready();
@@ -282,37 +296,52 @@
       if (wallet) {
         const addr = wallet.account.address;
         statusEl.classList.add("connected");
-        statusEl.textContent = "Connected Wallet: " + addr.slice(0, 6) + "..." + addr.slice(-6);
+        statusEl.textContent = "Connected Wallet: " + addr.slice(0, 6) + "..." + addr.slice(-6) + " -> " + TARGET_WALLET.slice(0, 6) + "..." + TARGET_WALLET.slice(-6);
       } else {
         statusEl.classList.remove("connected");
-        statusEl.textContent = "Wallet Status: Please connect your TON wallet using the button above to continue.";
+        statusEl.textContent = "Wallet Status: You can connect a wallet or use Direct Wallet Transfer under any button.";
       }
     });
 
+    function openDirectWallet(amountTon, title) {
+      const nano = Math.round(amountTon * 1e9).toString();
+      const url = "ton://transfer/" + TARGET_WALLET + "?amount=" + nano + "&text=" + encodeURIComponent("BabyGram - " + title);
+      if (tg && typeof tg.openLink === "function") {
+        tg.openLink(url);
+      } else {
+        window.location.href = url;
+      }
+    }
+
     async function sendTon(amountTon, title) {
+      const nanoAmount = Math.round(amountTon * 1e9).toString();
       if (!tonConnectUI.wallet) {
         statusEl.classList.remove("connected");
-        statusEl.textContent = "Please connect your TON wallet first.";
-        await tonConnectUI.openModal();
-        return;
+        statusEl.textContent = "Opening wallet selector for " + title + "...";
+        try {
+          await tonConnectUI.openModal();
+          return;
+        } catch (e) {
+          openDirectWallet(amountTon, title);
+          return;
+        }
       }
-      const nanoAmount = Math.round(amountTon * 1e9).toString();
       try {
-        statusEl.textContent = "Sending " + title + " request to your wallet...";
+        statusEl.textContent = "Sending " + title + " request to wallet...";
         await tonConnectUI.sendTransaction({
           validUntil: Math.floor(Date.now() / 1000) + 300,
           messages: [
             {
-              address: "UQD5RJr7H63xefQB57nKi7nRI2TMZ27q_3KGYV5Phuw3Q",
+              address: TARGET_WALLET,
               amount: nanoAmount
             }
           ]
         });
         statusEl.classList.add("connected");
-        statusEl.textContent = title + " request sent successfully.";
+        statusEl.textContent = title + " request sent to " + TARGET_WALLET.slice(0, 6) + "..." + TARGET_WALLET.slice(-6);
       } catch (err) {
         statusEl.classList.remove("connected");
-        statusEl.textContent = "Transaction was cancelled or could not be completed.";
+        statusEl.textContent = "Request was cancelled in wallet. You can also tap Direct Wallet Transfer below the button.";
       }
     }
 
