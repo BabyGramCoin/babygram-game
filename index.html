@@ -123,15 +123,15 @@
       color: #6ee7b7;
       border-color: rgba(16, 185, 129, 0.35);
     }
-    .badge.purple {
-      background: rgba(168, 85, 247, 0.16);
-      color: #d8b4fe;
-      border-color: rgba(168, 85, 247, 0.35);
-    }
     .badge.amber {
       background: rgba(245, 158, 11, 0.16);
       color: #fcd34d;
       border-color: rgba(245, 158, 11, 0.35);
+    }
+    .badge.purple {
+      background: rgba(168, 85, 247, 0.16);
+      color: #d8b4fe;
+      border-color: rgba(168, 85, 247, 0.35);
     }
     .desc {
       margin: 10px 0 14px 0;
@@ -159,13 +159,13 @@
       background: linear-gradient(135deg, #059669, #047857);
       box-shadow: 0 6px 16px rgba(5, 150, 105, 0.35);
     }
-    .btn-purple {
-      background: linear-gradient(135deg, #7c3aed, #6d28d9);
-      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35);
-    }
     .btn-amber {
       background: linear-gradient(135deg, #d97706, #b45309);
       box-shadow: 0 6px 16px rgba(217, 119, 6, 0.35);
+    }
+    .btn-purple {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.35);
     }
   </style>
 </head>
@@ -176,7 +176,6 @@
         src="IMG_20261107_051306_534.jpg"
         alt="BabyGram"
         class="avatar"
-        onerror="this.src='https://babygramcoin.github.io/BabyGram/logo.png'"
       />
       <div>
         <h1 class="hero-title">BabyGram ($BABYGRAM)</h1>
@@ -199,7 +198,6 @@
           src="IMG_20261107_051306_534.jpg"
           alt="BabyGram"
           class="mini-logo"
-          onerror="this.style.display='none'"
         />
         <div>
           <h2 class="card-title">Standard Token Withdrawal</h2>
@@ -218,7 +216,6 @@
           src="IMG_20261107_051306_534.jpg"
           alt="BabyGram"
           class="mini-logo"
-          onerror="this.style.display='none'"
         />
         <div>
           <h2 class="card-title">2x Token Multiplier Event</h2>
@@ -237,17 +234,16 @@
           src="IMG_20261107_051306_534.jpg"
           alt="BabyGram"
           class="mini-logo"
-          onerror="this.style.display='none'"
         />
         <div>
-          <h2 class="card-title">Priority Fast-Track Queue</h2>
-          <span class="badge purple">Priority Fee: 0.5 TON</span>
+          <h2 class="card-title">Project Development Contribution</h2>
+          <span class="badge amber">Donation Amount: 0.1 TON</span>
         </div>
       </div>
       <p class="desc">
-        Move your pending claim or reward verification to the priority review queue by confirming a 0.5 TON transaction.
+        Support the ongoing development, liquidity expansion, and community growth of BabyGram with a 0.1 TON contribution.
       </p>
-      <button id="btn-priority" class="btn btn-purple">Activate Fast-Track (0.5 TON)</button>
+      <button id="btn-donate" class="btn btn-amber">Donate 0.1 TON to Project</button>
     </div>
 
     <div class="card">
@@ -256,17 +252,16 @@
           src="IMG_20261107_051306_534.jpg"
           alt="BabyGram"
           class="mini-logo"
-          onerror="this.style.display='none'"
         />
         <div>
-          <h2 class="card-title">Ecosystem Supporter Boost</h2>
-          <span class="badge amber">Supporter Tier: 1.0 TON</span>
+          <h2 class="card-title">Priority Verification &amp; VIP Boost</h2>
+          <span class="badge purple">Priority Fee: 0.5 TON</span>
         </div>
       </div>
       <p class="desc">
-        Support BabyGram ecosystem growth and liquidity initiatives with a 1.0 TON contribution directly from your connected wallet.
+        Fast-track your wallet verification and receive priority status for upcoming Season 1 reward distributions.
       </p>
-      <button id="btn-boost" class="btn btn-amber">Support Ecosystem (1.0 TON)</button>
+      <button id="btn-priority" class="btn btn-purple">Activate Priority Boost (0.5 TON)</button>
     </div>
   </div>
 
@@ -279,7 +274,7 @@
 
     const statusEl = document.getElementById("wallet-status");
     const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
-      manifestUrl: "https://babygram-game.onrender.com/tonconnect-manifest.json",
+      manifestUrl: "https://babygramcoin.github.io/babygram-game/tonconnect-manifest.json",
       buttonRootId: "ton-connect"
     });
 
@@ -329,12 +324,12 @@
       sendTon(0.3, "2x Token Event");
     });
 
-    document.getElementById("btn-priority").addEventListener("click", () => {
-      sendTon(0.5, "Fast-Track Queue");
+    document.getElementById("btn-donate").addEventListener("click", () => {
+      sendTon(0.1, "0.1 TON Project Donation");
     });
 
-    document.getElementById("btn-boost").addEventListener("click", () => {
-      sendTon(1.0, "Ecosystem Supporter Boost");
+    document.getElementById("btn-priority").addEventListener("click", () => {
+      sendTon(0.5, "0.5 TON Priority Boost");
     });
   </script>
 </body>
